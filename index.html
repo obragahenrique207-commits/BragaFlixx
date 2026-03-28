@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Seleção de Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <header>
+            <div class="header-top">
+                <h1>Quem está assistindo?</h1>
+                <button id="themeToggle" type="button" aria-label="Alternar tema">Modo claro</button>
+            </div>
+        </header>
+
+        <section class="profiles">
+            <article class="profile">
+                <a href="catalogo/catalogo.html" onclick="selectProfile('Maria', '/assets/perfil_1.jpg')">
+                    <figure>
+                        <img src="/assets/perfil_1.jpg" alt="Perfil da Maria">
+                        <figcaption>Maria</figcaption>
+                    </figure>
+                </a>
+            </article>
+
+            <article class="profile">
+                <a href="catalogo/catalogo.html" onclick="selectProfile('Arthur', '/assets/perfil_2.jpg')">
+                    <figure>
+                        <img src="/assets/perfil_2.jpg" alt="Perfil do Arthur">
+                        <figcaption>Arthur</figcaption>
+                    </figure>
+                </a>
+            </article>
+
+            <article class="profile">
+                <a href="catalogo/catalogo.html" onclick="selectProfile('Ana', '/assets/perfil-3.jpg')">
+                    <figure>
+                        <img src="/assets/perfil-3.jpg" alt="Perfil da Ana">
+                        <figcaption>Ana</figcaption>
+                    </figure>
+                </a>
+            </article>
+
+            <article class="profile">
+                <a href="catalogo/catalogo.html" onclick="selectProfile('João', '/assets/perfil-4.jpg')">
+                    <figure>
+                        <img src="/assets/perfil-4.jpg" alt="Perfil do João">
+                        <figcaption>João</figcaption>
+                    </figure>
+                </a>
+            </article>
+        </section>
+    </main>
+
+    <!-- Script principal que usa o JavaScript moderno com o CSS -->
+    <script src="script.js"></script>
+</body>
+</html>

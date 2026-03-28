@@ -1,0 +1,321 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap');
+
+/* Reset básico */
+* {
+    margin: 0;
+    /* Remove a margin padrão dos elementos */
+    padding: 0;
+    /* Remove o padding padrão dos elementos */
+    box-sizing: border-box;
+    /* Inclui border e padding no cálculo de largura/altura */
+}
+
+:root {
+    --bg-grad: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #ffffff 100%);
+    --bg-grad-light: linear-gradient(135deg, #ffffff 0%, #e8e8e8 50%, #000000 100%);
+    --text-color: #ffffff;
+    --text-color-light: #111111;
+    --caption-color: #b3b3b3;
+    --caption-color-light: #5e5e5e;
+    --profile-border-hover: red;
+    --button-bg: rgba(255, 255, 255, 0.15);
+    --button-color: #ffffff;
+    --button-bg-light: rgba(0, 0, 0, 0.1);
+    --button-color-light: #111111;
+}
+
+body {
+    background: var(--bg-grad);
+    /* Fundo em gradiente com cores escuras */
+    background-size: 400% 400%;
+    /* Amplia área do gradiente para animação suave */
+    animation: gradientMove 15s ease infinite;
+    /* Anima a posição do gradiente continuamente */
+    color: var(--text-color);
+    /* Cor do texto padrão branco */
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    /* Layout flexível para centralizar conteúdo */
+    justify-content: center;
+    /* Centraliza horizontalmente */
+    align-items: center;
+    /* Centraliza verticalmente */
+    min-height: 100vh;
+    /* Garante ocupação total da altura da viewport */
+    position: relative;
+    /* Posicionamento relativo para elementos internos absolutos */
+    overflow: hidden;
+    /* Oculta estouros de conteúdo externo */
+}
+
+
+.light-theme {
+    --bg-grad: var(--bg-grad-light);
+    --text-color: var(--text-color-light);
+    --caption-color: var(--caption-color-light);
+    --button-bg: var(--button-bg-light);
+    --button-color: var(--button-color-light);
+}
+
+.light-theme .profile figcaption {
+    color: #111111;
+}
+
+button#themeToggle {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: var(--button-bg);
+    color: var(--button-color);
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+button#themeToggle:hover {
+    transform: scale(1.04);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.button-dark-mode {
+    background: var(--button-bg);
+    color: var(--button-color);
+}
+
+/* Canvas de partículas */
+/* Partículas removidas conforme solicitado, não há estilo ativo para #particles */
+
+/* Animação suave do gradiente */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+        /* Início do gradiente */
+    }
+
+    50% {
+        background-position: 100% 50%;
+        /* Meio do gradiente */
+    }
+
+    100% {
+        background-position: 0% 50%;
+        /* Volta ao início */
+    }
+}
+
+
+main {
+    text-align: center;
+    /* Centraliza o texto */
+    z-index: 1;
+    /* Coloca à frente do plano de fundo */
+    animation: fadeIn 2s ease forwards;
+    /* Anima opacidade entrando */
+    opacity: 0;
+    /* Começa invisível antes da animação */
+}
+
+/* Fade-in suave do conteúdo */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        /* Termina em opacidade total */
+    }
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin-top: 1.5rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    /* Tamanho grande para título */
+    margin-bottom: 1.5rem;
+    /* Espaço abaixo do título */
+    font-weight: 400;
+    /* Peso da fonte normal */
+    text-align: center;
+    font-family: "Roboto Condensed", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+/* Container de perfis */
+.profiles {
+    display: flex;
+    /* Layout em linha dos perfis */
+    justify-content: center;
+    /* Centraliza o grupo */
+    gap: 2rem;
+    /* Espaçamento entre perfis */
+    flex-wrap: wrap;
+    /* Permite quebra de linha em telas pequenas */
+}
+
+.profile a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* Cada perfil */
+.profile figure {
+    display: flex;
+    /* Layout flex para imagem+texto */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centraliza itens internamente */
+    cursor: pointer;
+    /* Mostra cursor de link clicável */
+    transition: transform 0.3s ease, filter 0.3s ease;
+    /* Anima transformações e filtro no hover */
+}
+
+.profile img {
+    width: 150px;
+    /* Largura fixa da imagem */
+    height: 150px;
+    /* Altura fixa da imagem */
+    border-radius: 4px;
+    /* Bordas arredondadas */
+    object-fit: cover;
+    /* Corta a imagem mantendo aspecto */
+    border: 3px solid transparent;
+    /* Borda invisível inicial */
+    transition: border-color 0.3s ease;
+    /* Anima troca de cor da borda */
+}
+
+.profile figcaption {
+    margin-top: 1rem;
+    /* Espaço acima da legenda */
+    font-size: 1.2rem;
+    /* Tamanho do texto da legenda */
+    color: var(--caption-color);
+    /* Cor inicial da legenda */
+    transition: color 0.3s ease;
+    /* Anima troca de cor da legenda */
+}
+
+/* Efeito hover sem zoom, borda em vermelho */
+.profile:hover {
+    transform: none;
+    /* Remove zoom no hover */
+    filter: brightness(1.2);
+    /* Aumenta brilho no hover */
+}
+
+.profile:hover img {
+    border-color: red;
+    /* Borda vermelha ao passar o mouse */
+}
+
+.profile:hover figcaption {
+    color: var(--text-color);
+    /* Texto da legenda em branco no hover */
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    body {
+        padding: 0.75rem 1rem 1rem 1rem;
+        min-height: auto;
+        justify-content: flex-start;
+        align-items: flex-start;
+        /* Posiciona conteúdo mais próximo do topo para reduzir espaço vazio */
+    }
+
+    main {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        margin-top: 1rem;
+    }
+
+    .profiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+        justify-items: center;
+        align-items: start;
+    }
+
+    .profile {
+        width: 100%;
+        max-width: 170px;
+    }
+
+    .profile img {
+        width: 120px;
+        /* Ajusta tamanho de imagem para mobile */
+        height: 120px;
+        /* Ajusta altura também */
+    }
+
+    header h1 {
+        font-size: 2rem;
+        /* Tamanho do título menor em mobile */
+    }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+    body {
+        padding: 1.5rem;
+        min-height: 100vh;
+    }
+
+    main {
+        max-width: 90%;
+    }
+
+    .profiles {
+        gap: 1.75rem;
+        justify-content: center;
+    }
+
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+
+    header h1 {
+        font-size: 2.25rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    body {
+        padding: 0;
+    }
+
+    main {
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .profiles {
+        gap: 2.5rem;
+    }
+
+    .profile img {
+        width: 170px;
+        height: 170px;
+    }
+
+    header h1 {
+        font-size: 3rem;
+    }
+}
